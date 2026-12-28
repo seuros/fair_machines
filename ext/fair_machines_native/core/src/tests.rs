@@ -57,6 +57,25 @@ fn every_refusal_changes_nothing() {
 }
 
 #[test]
+fn a_late_invalid_head_prevents_even_the_first_tenant_from_dispatching() {
+    let mut fair = TenantFair::new([nz(3); 129], [nz(2); 129]);
+    let mut costs = [None; 129];
+    for tenant in [0, 64, 128] {
+        fair.admit(tenant, nz(3)).expect("budget");
+        costs[tenant] = Some(nz(1));
+    }
+    costs[128] = Some(nz(4));
+    refuses(&mut fair, Refusal::ExceedsInFlight, |f| f.select(&costs));
+    costs[128] = Some(nz(1));
+    for tenant in [0, 0, 64, 64, 128, 128] {
+        assert_eq!(fair.select(&costs), Ok(Some(tenant)));
+    }
+    for tenant in [0, 64, 128] {
+        assert_eq!(fair.in_flight(tenant), Some(1));
+    }
+}
+
+#[test]
 fn cost_fairness_reuses_drr_and_cancelled_tenants_can_refill() {
     let mut fair = TenantFair::new([nz(100); 2], [nz(4), nz(2)]);
     assert_eq!(fair.admit(0, nz(100)), Ok(()));

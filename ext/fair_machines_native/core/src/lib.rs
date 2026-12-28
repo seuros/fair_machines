@@ -71,7 +71,7 @@ impl<const N: usize> TenantFair<N> {
                 budget.release(cost).map_err(Refusal::from_flow)?;
                 *presented = Some(Tail {
                     cost,
-                    last: budget.in_flight() == 0,
+                    remaining: budget.in_flight(),
                 });
             }
         }
@@ -80,10 +80,18 @@ impl<const N: usize> TenantFair<N> {
         let Some(tenant) = self.scheduler.select(&presented) else {
             return Ok(None);
         };
-        for (index, (budget, settled)) in self.budgets.iter_mut().zip(settled).enumerate() {
-            if index == tenant {
-                *budget = settled;
+        // For up to four tenants an unrolled commit lets the compiler keep
+        // the settled budgets in registers. Avoid a second walk for larger N.
+        if N <= 4 {
+            for (index, (budget, returned)) in self.budgets.iter_mut().zip(settled).enumerate() {
+                if index == tenant {
+                    *budget = returned;
+                }
             }
+        } else if let Some((budget, returned)) =
+            self.budgets.get_mut(tenant).zip(settled.get(tenant))
+        {
+            budget.clone_from(returned);
         }
         Ok(Some(tenant))
     }
@@ -136,12 +144,11 @@ impl<const N: usize> TenantFair<N> {
     }
 }
 
-/// A tenant's head as the scheduler reads it: its cost, and whether
-/// dispatching it drains the tenant's budget.
+/// The scheduler needs the remaining cost only for the head it selects.
 #[derive(Debug, Clone, Copy)]
 struct Tail {
     cost: NonZeroU32,
-    last: bool,
+    remaining: u32,
 }
 
 impl Head for Tail {
@@ -150,7 +157,7 @@ impl Head for Tail {
     }
 
     fn last(self) -> bool {
-        self.last
+        self.remaining == 0
     }
 }
 
