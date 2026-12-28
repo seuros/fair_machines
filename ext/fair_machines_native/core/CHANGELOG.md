@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/seuros/fair_machines/compare/fair-machines-v0.7.0...fair-machines-v0.7.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* avoid rescanning tenant budgets ([2a090fa](https://github.com/seuros/fair_machines/commit/2a090fac3b5605925c86e47022447b518014e6b2))
+
 ## [0.7.0](https://github.com/seuros/fair_machines/compare/fair-machines-v0.6.0...fair-machines-v0.7.0) (2026-11-16)
 
 
