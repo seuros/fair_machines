@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2](https://github.com/seuros/fair_machines/compare/fair-machines-v0.7.1...fair-machines-v0.7.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([c16090b](https://github.com/seuros/fair_machines/commit/c16090b03710bd819d87674bd62d587348b4ccd9))
+
 ## [0.7.1](https://github.com/seuros/fair_machines/compare/fair-machines-v0.7.0...fair-machines-v0.7.1) (2026-12-28)
 
 
