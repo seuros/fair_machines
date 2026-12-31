@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.3](https://github.com/seuros/fair_machines/compare/fair_machines/v0.6.2...fair_machines/v0.6.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** raise the flow-machines floor to 0.4.2 and the priority-machines floor to 0.7.2 ([617ea15](https://github.com/seuros/fair_machines/commit/617ea151c1bf8052b6f29d8c8eef0a3acd5e95d5))
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([c16090b](https://github.com/seuros/fair_machines/commit/c16090b03710bd819d87674bd62d587348b4ccd9))
+
 ## [0.6.2](https://github.com/seuros/fair_machines/compare/fair_machines/v0.6.1...fair_machines/v0.6.2) (2026-12-28)
 
 
